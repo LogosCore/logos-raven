@@ -66,7 +66,7 @@ HTTPS to a self-signed core, `LOGOS_CORE_CA_FILE`, `LOGOS_CORE_CERT_SHA256` or
 `LOGOS_CORE_TLS_INSECURE`: [How modules reach core](https://logoscore.github.io/logos-docs/core-infrastructure/#how-modules-reach-core)),
 `RABBITMQ_HOST` / `RABBITMQ_PORT` / `RABBITMQ_USER` / `RABBITMQ_PASSWORD` /
 `RABBITMQ_VHOST` (`localhost` / `5672` / `logos` / required: logos-core's
-`RABBITMQ_DEFAULT_PASS` / `/`), `LOG_FORMAT` (`json` or `text`).
+`RABBITMQ_DEFAULT_PASS` / `/`), `RABBITMQ_TLS` (`true`: AMQP over TLS, port 5671 by default, to core's front from another host, trusting its certificate as `LOGOS_CORE_CA_FILE`, `LOGOS_CORE_CERT_SHA256` or `LOGOS_CORE_TLS_INSECURE` say), `LOG_FORMAT` (`json` or `text`).
 
 The image, `ghcr.io/logoscore/logos-raven`, published on each `v*` tag
 (`docker-image.yml`, `linux/amd64` and `linux/arm64`), runs
