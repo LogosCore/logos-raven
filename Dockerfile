@@ -19,14 +19,16 @@ ENV GOPRIVATE=github.com/logoscore/*
 RUN apk add --no-cache git
 
 COPY go.mod go.sum ./
-RUN go mod download
+RUN --mount=type=cache,target=/go/pkg/mod go mod download
 
 COPY . .
 # VERSION is reported to core at registration, and goes into the scripts' hello.
 ARG VERSION=dev
 ARG TARGETOS
 ARG TARGETARCH
-RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -ldflags "-X main.version=${VERSION}" -o /out/raven-factory ./cmd/raven-factory
+RUN --mount=type=cache,target=/go/pkg/mod \
+    --mount=type=cache,target=/root/.cache/go-build \
+    CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH go build -ldflags "-X main.version=${VERSION}" -o /out/raven-factory ./cmd/raven-factory
 
 # The script is a template built into the factory: no toolchain at run time.
 FROM gcr.io/distroless/static-debian12:nonroot
